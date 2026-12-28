@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free BMI and Calorie Calculator | Sanam Sharia Fitness</title>
+<meta name="description" content="Free BMI, daily calorie and macro calculator by Sanam Sharia Fitness. Get your numbers in 30 seconds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0d;--panel:#151518;--panel2:#1f1f24;--line:#2d2d34;--text:#f5f2ea;--mute:#a49f92;--acc:#d9a93c;--acc2:#f0cf8a;--ink:#16120a;--bad:#ff7070;--fd:'Barlow Condensed','Arial Narrow',Arial,sans-serif;--fb:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--fb);font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+h1,h2{font-family:var(--fd);margin:0;text-transform:uppercase;letter-spacing:.04em;text-wrap:balance}
+.wrap{max-width:600px;margin:0 auto;padding:0 16px 44px}
+.hero{text-align:center;padding:28px 0 18px}
+.hero img{width:110px;height:110px;border-radius:50%}
+.hero h1{font-size:40px;line-height:1.05;margin-top:12px;color:var(--acc2)}
+.hero p{margin:6px 0 0;color:var(--mute);letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.sec h2{font-size:26px;color:var(--acc2);margin-bottom:14px}
+.f{margin-bottom:14px;min-width:0}
+label,.lb{display:block;font-size:14px;color:var(--mute);margin-bottom:5px}
+input[type=number],select{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px 12px;min-height:48px;font-size:16px}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:9px 15px;min-height:44px;cursor:pointer;font-weight:600}
+.opts button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--ink)}
+.go{width:100%;min-height:52px;border:0;border-radius:12px;background:var(--acc);color:var(--ink);font-weight:700;font-size:18px;cursor:pointer;font-family:var(--fd);letter-spacing:.06em;text-transform:uppercase}
+.err{color:var(--bad);font-size:14px;margin-top:8px;min-height:18px}
+#res{display:none}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.card b{display:block;font-family:var(--fd);font-size:34px;color:var(--acc2);line-height:1.1}
+.card span{font-size:13px;color:var(--mute)}
+.m3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.m3 .card b{font-size:26px}
+.note{color:var(--mute);font-size:13px;margin-top:10px}
+.cta{background:linear-gradient(160deg,#1c1709,#151518);border:1px solid var(--acc);border-radius:16px;padding:18px;text-align:center;margin-bottom:14px}
+.cta h2{font-size:28px;color:var(--acc2);margin-bottom:8px}
+.cta p{margin:0 0 14px;color:var(--text)}
+.btn{display:block;text-decoration:none;text-align:center;border-radius:12px;padding:14px;margin-top:10px;font-weight:700;font-family:var(--fd);letter-spacing:.06em;text-transform:uppercase;font-size:18px}
+.b1{background:var(--acc);color:var(--ink)}
+.b2{border:1px solid var(--acc);color:var(--acc2)}
+.foot{text-align:center;color:var(--mute);font-size:13px;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<img src="logo.png" alt="SS Fitness logo">
+<h1>Free BMI and Calorie Calculator</h1>
+<p>Sanam Sharia Fitness</p>
+</header>
+
+<section class="sec" aria-labelledby="h1">
+<h2 id="h1">Your details</h2>
+<div class="f"><span class="lb">Gender</span>
+<div class="opts" id="gender"><button type="button" data-v="m" aria-pressed="true">Male</button><button type="button" data-v="f" aria-pressed="false">Female</button></div></div>
+<div class="g2">
+<div class="f"><label for="age">Age (years)</label><input id="age" type="number" inputmode="numeric" min="14" max="80" placeholder="e.g. 28"></div>
+<div class="f"><label for="ht">Height (cm)</label><input id="ht" type="number" inputmode="decimal" min="120" max="230" placeholder="e.g. 170"></div>
+</div>
+<div class="f"><label for="wt">Weight (kg)</label><input id="wt" type="number" inputmode="decimal" min="30" max="250" placeholder="e.g. 78"></div>
+<div class="f"><label for="act">Daily activity</label>
+<select id="act">
+<option value="1.2">Mostly sitting, little exercise</option>
+<option value="1.375" selected>Light: exercise 1-3 days a week</option>
+<option value="1.55">Moderate: exercise 3-5 days a week</option>
+<option value="1.725">Heavy: exercise 6-7 days a week</option>
+</select></div>
+<div class="f"><span class="lb">Your goal</span>
+<div class="opts" id="goal"><button type="button" data-v="loss" aria-pressed="true">Fat loss</button><button type="button" data-v="keep" aria-pressed="false">Maintain</button><button type="button" data-v="gain" aria-pressed="false">Muscle gain</button></div></div>
+<button class="go" id="calc" type="button">Calculate</button>
+<div class="err" id="err" role="alert"></div>
+</section>
+
+<section id="res" aria-live="polite">
+<div class="sec">
+<h2>Your numbers</h2>
+<div class="big">
+<div class="card"><b id="rBmi">-</b><span>BMI<br><em id="rCat"></em></span></div>
+<div class="card"><b id="rCal">-</b><span>Calories per day<br>for your goal</span></div>
+</div>
+<div class="m3">
+<div class="card"><b id="rP">-</b><span>Protein (g)</span></div>
+<div class="card"><b id="rC">-</b><span>Carbs (g)</span></div>
+<div class="card"><b id="rF">-</b><span>Fat (g)</span></div>
+</div>
+<div class="m3">
+<div class="card"><b id="rB">-</b><span>BMR</span></div>
+<div class="card"><b id="rT">-</b><span>Maintenance</span></div>
+<div class="card"><b id="rW">-</b><span>Water (L)</span></div>
+</div>
+<p class="note">These are estimates for healthy adults, not medical advice. If you have a medical condition, are pregnant or under 18, check with your doctor first.</p>
+</div>
+
+<div class="cta">
+<h2>Want a plan made just for you?</h2>
+<p>Numbers are only the start. Get a custom diet and training plan built around your food, your routine and your goal, with weekly follow-ups.</p>
+<a class="btn b1" href="https://sanamfitness.github.io/Ssfitness/">Start my personal plan</a>
+<a class="btn b2" id="wa" href="#" target="_blank" rel="noopener">Ask Sanam on WhatsApp</a>
+<p class="note" style="margin:12px 0 0">New Year Launch Offer until 13 January 2027</p>
+</div>
+</section>
+
+<div class="foot">Sanam Sharia Fitness | Online Coaching</div>
+</div>
+<script>
+(function(){
+var gender='m',goal='loss';
+function grp(id,set){var b=document.querySelectorAll('#'+id+' button');b.forEach(function(x){x.addEventListener('click',function(){b.forEach(function(y){y.setAttribute('aria-pressed','false')});x.setAttribute('aria-pressed','true');set(x.getAttribute('data-v'))})})}
+grp('gender',function(v){gender=v});grp('goal',function(v){goal=v});
+var $=function(i){return document.getElementById(i)};
+function cat(b){return b<18.5?'Underweight':b<25?'Normal':b<30?'Overweight':'Obese'}
+$('calc').addEventListener('click',function(){
+var a=+$('age').value,h=+$('ht').value,w=+$('wt').value,k=+$('act').value,e=$('err');
+if(!(a>=14&&a<=80)){e.textContent='Please enter an age between 14 and 80.';return}
+if(!(h>=120&&h<=230)){e.textContent='Please enter height in cm (120 to 230).';return}
+if(!(w>=30&&w<=250)){e.textContent='Please enter weight in kg (30 to 250).';return}
+e.textContent='';
+var bmr=10*w+6.25*h-5*a+(gender==='m'?5:-161),tdee=bmr*k,bmi=w/Math.pow(h/100,2);
+var cal=goal==='loss'?tdee*0.8:goal==='gain'?tdee*1.1:tdee;
+var floor=gender==='m'?1500:1200;if(cal<floor)cal=floor;
+var pk=goal==='loss'?2.0:goal==='gain'?1.8:1.6,p=pk*w,f=cal*0.25/9,c=Math.max(0,(cal-p*4-f*9)/4);
+var r=function(x,n){return Math.round(x/(n||1))*(n||1)};
+$('rBmi').textContent=bmi.toFixed(1);$('rCat').textContent=cat(bmi);
+$('rCal').textContent=r(cal,10);$('rP').textContent=r(p);$('rC').textContent=r(c);$('rF').textContent=r(f);
+$('rB').textContent=r(bmr,10);$('rT').textContent=r(tdee,10);$('rW').textContent=(w*0.035).toFixed(1);
+var gl={loss:'fat loss',keep:'maintaining weight',gain:'muscle gain'}[goal];
+var msg='Hello Sanam, I used your calculator. Age '+a+', height '+h+' cm, weight '+w+' kg, goal: '+gl+'. BMI '+bmi.toFixed(1)+', calories '+r(cal,10)+'. I would like a personal plan.';
+$('wa').href='https://wa.me/919780947876?text='+encodeURIComponent(msg);
+$('res').style.display='block';$('res').scrollIntoView({behavior:'smooth'});
+});
+})();
+</script>
+</body>
+</html>
