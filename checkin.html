@@ -91,6 +91,13 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 <div class="f"><label for="waist">Waist (cm)</label><input id="waist" type="number" inputmode="decimal"></div>
 </div>
 <div class="f"><label for="cdate">Date</label><input id="cdate" type="date"></div>
+<div class="lb" style="margin-top:6px">Body measurements in cm (optional, once a month is enough)</div>
+<div class="g2">
+<div class="f"><label for="chest">Chest</label><input id="chest" type="number" inputmode="decimal"></div>
+<div class="f"><label for="hips">Hips</label><input id="hips" type="number" inputmode="decimal"></div>
+<div class="f"><label for="arms">Arms</label><input id="arms" type="number" inputmode="decimal"></div>
+<div class="f"><label for="thighs">Thighs</label><input id="thighs" type="number" inputmode="decimal"></div>
+</div>
 </div>
 <div class="sec"><h2><b>3</b>How was your week</h2>
 <div class="f" data-r="diet"><div class="lb req">How much of your diet plan did you follow?</div><div class="opts" data-g="diet"><button type="button" data-v="100%">100%</button><button type="button" data-v="80%">About 80%</button><button type="button" data-v="60%">About 60%</button><button type="button" data-v="40%">About 40%</button><button type="button" data-v="Less than 40%">Less</button></div><div class="err">Please select</div></div>
@@ -142,10 +149,11 @@ function check(){
 function build(){
   var L=['*SANAM SHARIA FITNESS - Weekly Check-in*','','Name: '+val('name'),'WhatsApp: '+val('phone'),'Date: '+(val('cdate')||iso()),'',
   'Weight: '+val('weight')+' kg'+(val('waist')?' | Waist: '+val('waist')+' cm':''),
+  (['chest','hips','arms','thighs'].some(function(k){return val(k)})?'Measurements: '+['chest','hips','arms','thighs'].filter(function(k){return val(k)}).map(function(k){return k.charAt(0).toUpperCase()+k.slice(1)+': '+val(k)+' cm'}).join(' | '):null),
   'Diet followed: '+G.diet,'Workouts done: '+G.work,'Energy: '+G.energy+' | Sleep: '+(val('sleep')||'-')+' h | Water: '+(val('water')||'-')+' L',
   'Cheat meals: '+(val('cheat')||'None'),'Problems: '+(val('issue')||'None')];
   if(val('ask'))L.push('Question: '+val('ask'));
-  return L.join('\n');
+  return L.filter(function(x){return x!==null}).join('\n');
 }
 var text='';
 $('#go').addEventListener('click',function(){
