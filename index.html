@@ -173,6 +173,9 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 <div class="f"><div class="lb">Stress level</div><div class="opts" data-g="stress"><button type="button" data-v="Low">Low</button><button type="button" data-v="Medium">Medium</button><button type="button" data-v="High">High</button></div></div>
 </div>
 <div class="f"><label for="extra">Anything else your coach should know?</label><textarea id="extra"></textarea></div>
+<div class="f"><label for="src">How did you hear about us? (optional)</label><select id="src"><option value="">Select</option><option>Instagram</option><option>Facebook</option><option>WhatsApp</option><option>Friend or family</option><option>Gym</option><option>Free calculator</option><option>Other</option></select></div>
+<div class="f"><label for="refc">Referral code (if a friend referred you)</label><input id="refc" type="text" autocomplete="off" placeholder="e.g. RIY345"></div>
+<div class="f"><div class="lb">Extra services you would like to know about (optional)</div><div class="opts" data-m="addons"><button type="button" data-v="Extra video call">Extra video call</button><button type="button" data-v="Weekly grocery list">Weekly grocery list</button><button type="button" data-v="Festival or travel plan">Festival or travel plan</button></div><div style="font-size:13px;color:var(--mute);margin-top:6px">Your coach will confirm the price on WhatsApp.</div></div>
 <div class="f" data-r="ok"><label class="chk"><input id="ok" type="checkbox"><span>I confirm that the information above is accurate. I understand this plan does not replace advice from my doctor.</span></label><div class="err">Please tick to confirm</div></div>
 </div>
 
@@ -321,6 +324,9 @@ function build(){
   L.push('Terms and refund policy: accepted on '+iso());
   L.push('','*Lifestyle*','Activity: '+(G.act||'-')+' | Sleep: '+(val('sleep')||'-')+' h | Stress: '+(G.stress||'-'));
   if(val('extra'))L.push('Notes: '+val('extra'));
+  if(val('src'))L.push('Source: '+val('src'));
+  if(val('refc'))L.push('Referral code: '+val('refc'));
+  if(list(M.addons))L.push('Add-ons: '+list(M.addons));
   return L.join('\n');
 }
 var text='';

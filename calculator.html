@@ -66,6 +66,10 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 <div class="f"><label for="ht">Height (cm)</label><input id="ht" type="number" inputmode="decimal" min="120" max="230" placeholder="e.g. 170"></div>
 </div>
 <div class="f"><label for="wt">Weight (kg)</label><input id="wt" type="number" inputmode="decimal" min="30" max="250" placeholder="e.g. 78"></div>
+<div class="g2">
+<div class="f"><label for="wst">Waist (cm, optional)</label><input id="wst" type="number" inputmode="decimal" min="40" max="200" placeholder="e.g. 84"></div>
+<div class="f"><label for="hip">Hips (cm, optional)</label><input id="hip" type="number" inputmode="decimal" min="50" max="200" placeholder="e.g. 98"></div>
+</div>
 <div class="f"><label for="act">Daily activity</label>
 <select id="act">
 <option value="1.2">Mostly sitting, little exercise</option>
@@ -96,9 +100,26 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 <div class="card"><b id="rT">-</b><span>Maintenance</span></div>
 <div class="card"><b id="rW">-</b><span>Water (L)</span></div>
 </div>
+<div class="m3">
+<div class="card"><b id="rI">-</b><span>Healthy weight range (kg)</span></div>
+<div class="card"><b id="rWhr">-</b><span>Waist-hip ratio<br><em id="rWc"></em></span></div>
+<div class="card"><b id="rBf">-</b><span>Body fat (rough estimate)</span></div>
+</div>
 <p class="note">These are estimates for healthy adults, not medical advice. If you have a medical condition, are pregnant or under 18, check with your doctor first.</p>
 </div>
 
+<div class="sec">
+<h2>7 free tips to start</h2>
+<ol style="margin:0;padding-left:20px;color:var(--text)">
+<li>Drink a glass of water as soon as you wake up.</li>
+<li>Add a palm-sized portion of protein to every meal.</li>
+<li>Walk 20 minutes after your biggest meal.</li>
+<li>Sleep 7 to 8 hours. It controls hunger the next day.</li>
+<li>Keep fruit and nuts ready instead of packaged snacks.</li>
+<li>Lift or do bodyweight training at least 3 days a week.</li>
+<li>Weigh yourself once a week, same day, same time, and track it.</li>
+</ol>
+</div>
 <div class="cta">
 <h2>Want a plan made just for you?</h2>
 <p>Numbers are only the start. Get a custom diet and training plan built around your food, your routine and your goal, with weekly follow-ups.</p>
@@ -134,6 +155,10 @@ $('rB').textContent=r(bmr,10);$('rT').textContent=r(tdee,10);$('rW').textContent
 var gl={loss:'fat loss',keep:'maintaining weight',gain:'muscle gain'}[goal];
 var msg='Hello Sanam, I used your calculator. Age '+a+', height '+h+' cm, weight '+w+' kg, goal: '+gl+'. BMI '+bmi.toFixed(1)+', calories '+r(cal,10)+'. I would like a personal plan.';
 $('wa').href='https://wa.me/919780947876?text='+encodeURIComponent(msg);
+var hm=h/100,lo=18.5*hm*hm,hi=24.9*hm*hm;$('rI').textContent=Math.round(lo)+' to '+Math.round(hi);
+var wst=+$('wst').value,hip=+$('hip').value;
+if(wst>0&&hip>0){var wr=wst/hip,hr=gender==='m'?(wr<0.90?'Low risk':wr<1?'Moderate':'High'):(wr<0.80?'Low risk':wr<0.85?'Moderate':'High');$('rWhr').textContent=wr.toFixed(2);$('rWc').textContent=hr}else{$('rWhr').textContent='-';$('rWc').textContent='Add waist and hips'}
+var bf=1.2*bmi+0.23*a-10.8*(gender==='m'?1:0)-5.4;$('rBf').textContent=(bf>0?Math.round(bf):'-')+(bf>0?'%':'');
 $('res').style.display='block';$('res').scrollIntoView({behavior:'smooth'});
 });
 })();
