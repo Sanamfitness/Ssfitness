@@ -363,8 +363,9 @@ function toast(m){var e=$('#toast');e.textContent=m;e.style.display='block';clea
 var sp=document.getElementById('nysp');if(!sp)return;
 var d=new Date(),t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 if(t>'2027-01-13')return;
+try{if(localStorage.getItem('ssf_ny27')==='1')return}catch(e){}
 sp.hidden=false;document.body.style.overflow='hidden';
-function close(){sp.hidden=true;document.body.style.overflow=''}
+function close(){sp.hidden=true;document.body.style.overflow='';try{localStorage.setItem('ssf_ny27','1')}catch(e){}}
 var b=document.getElementById('nygo');b.addEventListener('click',close);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sp.hidden)close()});
 try{b.focus()}catch(e){}
