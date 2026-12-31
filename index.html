@@ -74,6 +74,12 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#111;padding:10px 16px;border-radius:99px;font-weight:600;font-size:14px;display:none;z-index:9;max-width:90%;text-align:center}
 
 .plan .cp{display:block;font-style:normal;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line,#444);color:var(--acc2,#e0b84c);font-size:14px}.plan .cp s{color:var(--mute,#888)}.plan .cp small{color:var(--mute,#888);font-size:12px}
+
+#nysp{position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 14px calc(14px + env(safe-area-inset-bottom))}
+#nysp[hidden]{display:none}
+#nysp img{flex:1;min-height:0;max-width:100%;object-fit:contain;display:block}
+#nysp button{flex:none;margin-top:12px;width:100%;max-width:420px;min-height:54px;border:0;border-radius:14px;background:#d9a93c;color:#16120a;font-weight:700;font-size:18px;letter-spacing:.04em;cursor:pointer;font-family:inherit}
+#nysp button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -349,6 +355,19 @@ function fb(){
   var ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();toast(ok?'Copied. Now paste it in WhatsApp.':'Copy failed. Please select the text above and copy it manually.');
 }
 function toast(m){var e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display='none'},2600)}
+})();
+</script>
+<div id="nysp" role="dialog" aria-modal="true" aria-label="New Year offer" hidden><img src="ny-splash.jpg" alt="This year I choose myself. 2027. Sanam Sharia Fitness"><button type="button" id="nygo">Start my 2027 journey</button></div>
+<script>
+(function(){
+var sp=document.getElementById('nysp');if(!sp)return;
+var d=new Date(),t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+if(t>'2027-01-13')return;
+sp.hidden=false;document.body.style.overflow='hidden';
+function close(){sp.hidden=true;document.body.style.overflow=''}
+var b=document.getElementById('nygo');b.addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sp.hidden)close()});
+try{b.focus()}catch(e){}
 })();
 </script>
 </body>
